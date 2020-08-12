@@ -114,10 +114,12 @@ We use the notation **[start:end]** to slice arrays, where start is *inclusive* 
     i.T                      # Permute array dimensions
 
 **Changing Array Shape**
+
     b.ravel()                # Flatten the array
     b.reshape(3,2)           # Reshape, but don't change the data
 
 **Adding/Removing Elements**
+
     b.resize((3,2))          # Return a new array with size (3,2)
     np.append(a,b)           # Append items to new array
     np.insert(a, 1, 5)       # Insert 5 in array a at index 1
