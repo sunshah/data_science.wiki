@@ -87,17 +87,137 @@ We use the notation **[start:end]** to slice arrays, where start is *inclusive* 
 
 **Comparison**
 
+    a == b                               # Element-wise comparison
+    > array([False, True, False],
+            [False, False, False])
+    a < 2                                # Element-wise comparison
+    > array([True, False, False])      
+    
+    np.array_equal(a,b)                  # Array-wise comparison
+     
+
 **Aggregate Functions**
+
+    a.sum()               # Array-wise sum
+    a.min()               # Array-wise minimum value
+    b.max(axis=0)         # Maximum value of an array row
+    b.cumsum(axis=1)      # Cumulative sum of the elements
+    a.mean()              # Mean
+    b.median()            # Median
+    a.corrcoef()          # Correlation Coefficient
+    np.std(b)             # Standard deviation
 
 ### Array Manipulation
 **Transposing Array**
 
+    i = np.transpose(b)      # Permute array dimensions
+    i.T                      # Permute array dimensions
+
 **Changing Array Shape**
+    b.ravel()                # Flatten the array
+    b.reshape(3,2)           # Reshape, but don't change the data
 
 **Adding/Removing Elements**
+    b.resize((3,2))          # Return a new array with size (3,2)
+    np.append(a,b)           # Append items to new array
+    np.insert(a, 1, 5)       # Insert 5 in array a at index 1
+    np.delete(a, [1])        # Delete element in a at index 1
 
 **Combining Arrays**
 
+    np.concatenate(a, b, axis=0)                                 # Concatenate arrays
+    > array([[1, 2, 3], [1.5, 2.0, 3.2], [4.0, 5.1, 6.0]])
+    np.vstack((a,b))                                             # Stack arrays vertically (row-wise)
+    > array([[1., 2., 3.,],
+             [1.5, 2., 3.2],
+             [4., 5.1, 6.]])
+    np.hstack((a,b))                                             # Stack arrays horizontally (column-wise)
+    > array([[1., 1.5, 4.],
+            [2., 2., 5.1],
+            [3., 3.2, 6.]])
+
 # seaborn
 
-# matplotlib
+# Matplotlib: Plotting in Python
+Data visualization and storytelling with your data are essential skills that every data scientist needs to communicate their findings. Matplotlib is a Python 2D plotting library which produces quality figures in a variety of hardcopy formats and interactive environments across platforms.
+
+### Installation
+    import matplotlib.pyplot as plt
+
+### Choose
+Matplotlib offers several kinds of plots to work with.
+
+**Basic Line Plot**
+
+    days = [0, 1, 2, 3, 4, 5]
+    money_spent = [10, 12, 12, 10, 14, 22]
+    plt.plot(days, money_spent)                  # Plot days on x-axis and money_spent on y-axis
+    plt.show()
+
+    # Assigned to one plot
+    money_spent_2 = [11, 14, 15, 15, 22, 21]     # Second set of y-values
+    plt.plot(days, money_spent)
+    plt.plot(days, money_spent_2)
+    plt.show()
+
+**Scatter Plot**
+
+    plt.scatter(days, money_spent)
+    plt.show()
+
+**Histogram**
+ 
+Histograms allow you to explore the dataset and get an idea about the distribution.
+
+    # Create one Histogram
+    plt.hist(dataset, range=(0,100), bins=20)
+    # Specifiy number of bins (default = 10)
+    plt.show()
+
+    # Create multiple Histograms
+    plt.hist(values1, alpha=0.5, normed=True)
+    plt.hist(values2, histtype='step', linewidth=2 normed=True)
+    plt.show()
+
+*Specify **alpha** for opacity or use **hist­type** to draw just the outline.*  
+*Use **line­width** to specifiy the linewidth of the outline.*  
+*Use the keyword **normed** to normalize the histog­rams*
+
+**Pie Chart**
+
+    payment_names = ["Card Swipe", "Cash", "Apple Pay", "Other"]
+    payment_freqs = [270, 77, 32, 11]
+
+    # Creating Pie Chart
+    plt.pie(payment_freqs)
+    plt.show()
+
+    # Two Methods for Labeling
+    # First Method
+    plt.legend(payment_names)
+    # Second Method (directly when creating)
+    plt.pie(payment_freqs, labels=payment_names)
+    plt.show()
+
+**Box Plot**
+
+    Z = np.random.normal(0,1,(100,3))
+    plt.boxplot(Z)
+    plt.show()
+
+### Tweak
+You can modify pretty much anything in a plot, including limits, colors, markers, line width and styles, ticks and tick labels, titles, etc.
+
+    plt.plot(days, money_spent, color="black")       # Colors line black
+
+    plt.plot(days, money_spent, linestlye="--")      # Transforms linestyle
+
+    plt.plot(days, money_spent, linewidth=5)         # Specifies line width
+
+    plt.plot(days, money_spent, marker="o")          # Creates markers
+
+### Labeling the Axes
+
+    plt.xlabel("str")
+    plt.ylabel("str")
+    plt.title("str")  
