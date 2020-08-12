@@ -41,7 +41,7 @@ You can specify the row and column labels within the DataFrame parameters:
 
 ### Components of a DataFrame
 - `df.columns` - Returns the column labels.
-- `df.index` - Return the index (row labels) of DataFrame.
+- `df.index` - Returns the index (row labels) of DataFrame.
 - `df.values()` - Returns values of DataFrame as a list.
 
 ### Exploring a DataFrame
@@ -53,27 +53,47 @@ You can specify the row and column labels within the DataFrame parameters:
 - `df.dtypes` - Return the dtypes in the DataFrame.
 
 ### Reshaping, sorting, transposing
+- `df.sort_values(by, axis, ascending, …)` - Sorts by the values along either axis.
+- `df.sort_index(axis, level, …)` - Sorts object by labels (along an axis).
+- `df.pivot(index, columns, values)` -  Returns reshaped DataFrame organized by given index / column values.
+- `df.pivot_table(values, index, columns, …)` - Creates a spreadsheet-style pivot table as a DataFrame.
+- `df.transpose(*args, copy)` - Transposes index and columns.
 
-### Indexing
+
+### Indexing, iteration
+- `df.at` - Access a single value for a row/column label pair.
+- `df.loc` - Access a group of rows and columns by label(s) or a boolean array.
+- `df.iloc` - Purely integer-location based indexing for selection by position.
+- `df.items()` - Iterate over (column name, Series) pairs.
+- `df.iterrows()` - Iterate over DataFrame rows as (index, Series) pairs.
 
 ### Group Data
+- `df.groupby(by, axis, level, …)` - Groups DataFrame using a mapper or by a Series of columns.
 
 ### Combining / comparing / joining / merging
+- `df.append(other, ignore_index, …)` - Appends rows of other to the end of caller, returning a new object. Columns in other that are not in the caller are added as new columns.
+- `df.compare(other, align_axis, …)` - Compares to another DataFrame and show the differences.
+- `df.join(other, on, …)` - Joins columns of another DataFrame.
+- `df.merge(right, how, …)` - Merges DataFrame or named Series objects with a database-style join.
 
 ### Summarize Data
 - `df.describe()` - Computes a summary of statistics pertaining to DataFrame columns.
-- `df.value_counts()`
-- `df.sum()`
-- `df.min()`
-- `df.max()`
-- `df.count`
-- `df.mean()`
-- `df.median()`
-- `df.var()`
-- `df.std()`
+- `df.value_counts()` - Returns a Series containing counts of unique rows in the DataFrame.
+- `df.value_counts(normalize=True)` - Returns proportions rather than frequencies.
+- `df.sum()` -  Returns the sum of the values for the requested axis.
+- `df.min()` -  Returns the minimum of the values for the requested axis.
+- `df.max()` - Return the maximum of the values for the requested axis.
+- `df.count` - Counts non-NA cells for each column or row.
+- `df.mean()` - Returns the mean of the values for the requested axis.
+- `df.median()` - Returns the median of the values for the requested axis.
+- `df.var()` - Returns unbiased variance over requested axis
+- `df.std()` - Returns sample standard deviation over requested axis.
 
 ### Handling missing data
-
+- `df.isna()` - Detects missing values.
+- `df.notna()` - Detects existing (non-missing) values.
+- `df.dropna()` - Drops rows with any column having NA/null data.
+- `df.fillna(value)` - Replaces all NA/null data with *value*.
 
 # NumPy: Numeric Computing Library
 NumPy (Numerical Python) is one of the core packages for numerical computing in Python. It provides a high-performance multidimensional array object, and tools for working with these arrays. NumPy offers a great alternative to Python lists, as NumPy arrays are more compact, allow faster access in reading and writing items, and are more convenient and more efficient overall. 
