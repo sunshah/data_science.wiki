@@ -1,9 +1,79 @@
 These are the common packages we will be using:
 
-# pandas
-- What is it?
-- What is a DataFrame?
-- How do you create one?
+# Pandas
+The Pandas library is one of the most preferred tools for data scientists to do data manipulation and analysis. The fast, flexible, and expressive Pandas data structures are designed to make real-world data analysis significantly easier.
+
+### Installation
+    import pandas as pd
+
+### Pandas Data Structures
+**Series**  
+A one-dimensional labeled array capable of holding any data type:
+    
+    s = pd.Series([3, -5, 7, 4],  index=['a',  'b',  'c',  'd'])
+
+**DataFrame**  
+A two-dimensional labeled data structure with columns of potentially different types:
+
+    data = {'Country': ['Belgium',  'India',  'Brazil'],                        # Working dictionary
+            'Capital': ['Brussels',  'New Delhi',  'Brasilia'],
+            'Population': [11190846, 1303171035, 207847528]}
+    df = pd.DataFrame(data, columns=['Country',  'Capital',  'Population'])
+Note that the first column **1,2,3** is the index and **Country,Capital,Population** are the columns.  
+You can specify the row and column labels within the DataFrame parameters:  
+`pd.DataFrame(data=None, index=None, columns=None, dtype=None, copy=False)`
+
+### I/O
+**Read and Write to CSV**
+
+    pd.read_csv('file.csv', index_col=0)
+    df.to_csv('myDataFrame.csv')
+
+**Read multiple sheets from the same file**
+
+    xlsx = pd.ExcelFile('file.xls')
+    df = pd.read_excel(xlsx,  'Sheet1')
+
+**Read and Write to Excel**
+
+    pd.read_excel('file.xlsx')
+    df.to_excel('dir/myDataFrame.xlsx',  sheet_name='Sheet1')
+
+### Components of a DataFrame
+- `df.columns` - Returns the column labels.
+- `df.index` - Return the index (row labels) of DataFrame.
+- `df.values()` - Returns values of DataFrame as a list.
+
+### Exploring a DataFrame
+- `df.head()` - Returns first n rows. Default value = 5.
+- `df.tail()` - Return the last n rows. Default value = 5.
+- `df.info()` - Prints information about DataFrame including index and column dytpe and non-null values.
+- `df.shape` - Returns shape of DataFrame in terms of *(rows, columns)*.
+- `df.size` - Returns the number of elements in the DataFrame.
+- `df.dtypes` - Return the dtypes in the DataFrame.
+
+### Reshaping, sorting, transposing
+
+### Indexing
+
+### Group Data
+
+### Combining / comparing / joining / merging
+
+### Summarize Data
+- `df.describe()` - Computes a summary of statistics pertaining to DataFrame columns.
+- `df.value_counts()`
+- `df.sum()`
+- `df.min()`
+- `df.max()`
+- `df.count`
+- `df.mean()`
+- `df.median()`
+- `df.var()`
+- `df.std()`
+
+### Handling missing data
+
 
 # NumPy: Numeric Computing Library
 NumPy (Numerical Python) is one of the core packages for numerical computing in Python. It provides a high-performance multidimensional array object, and tools for working with these arrays. NumPy offers a great alternative to Python lists, as NumPy arrays are more compact, allow faster access in reading and writing items, and are more convenient and more efficient overall. 
