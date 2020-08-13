@@ -1,4 +1,8 @@
 These are the common packages we will be using:
+- [Pandas](#pandas)
+- [NumPy](#numpy-numeric-computing-library)
+- [Matplotlib](#matplotlib-plotting-in-python)
+- [Seaborn](#seaborn-statistical-data-visualization)
 
 # Pandas
 The Pandas library is one of the most preferred tools for data scientists to do data manipulation and analysis. The fast, flexible, and expressive Pandas data structures are designed to make real-world data analysis significantly easier.
@@ -95,7 +99,7 @@ You can specify the row and column labels within the DataFrame parameters:
 - `df.dropna()` - Drops rows with any column having NA/null data.
 - `df.fillna(value)` - Replaces all NA/null data with *value*.
 
-# NumPy: Numeric Computing Library
+# NumPy Numeric Computing Library
 NumPy (Numerical Python) is one of the core packages for numerical computing in Python. It provides a high-performance multidimensional array object, and tools for working with these arrays. NumPy offers a great alternative to Python lists, as NumPy arrays are more compact, allow faster access in reading and writing items, and are more convenient and more efficient overall. 
 
 NumPy major contributions are:
@@ -228,7 +232,7 @@ We use the notation **[start:end]** to slice arrays, where start is *inclusive* 
             [2., 2., 5.1],
             [3., 3.2, 6.]])
 
-# Matplotlib: Plotting in Python
+# Matplotlib Plotting in Python
 Data visualization and storytelling with your data are essential skills that every data scientist needs to communicate their findings. Matplotlib is a Python 2D plotting library which produces quality figures in a variety of hardcopy formats and interactive environments across platforms.
 
 ### Installation
@@ -312,7 +316,7 @@ You can modify pretty much anything in a plot, including limits, colors, markers
     plt.ylabel("str")
     plt.title("str")  
 
-# Seaborn: Statistical Data Visualization
+# Seaborn Statistical Data Visualization
 The Python visualization library Seaborn is based on matplotlib and provides a high-level interface for drawing attractive statistical graphics. After you have turned the raw data into understanding, insights and knowledge, Seaborn can help you communicate these findings effectively to your audience.
 
 ### Installation
