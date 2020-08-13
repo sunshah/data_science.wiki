@@ -97,4 +97,27 @@ Mathematically, triple exponential smoothing is expressed as:
 Where *gamma* is the seasonal smoothing factor and *L* is the length of the season.
 
 ## Seasonal autoregressive integraded moving average model (SARIMA)
+SARIMA is actually the combination of simpler models to make a complex model that can model time series exhibiting non-stationary properties and seasonality.
 
+At first, we have the **autoregression model AR(p)**. This is basically a regression of the time series onto itself. Here, we assume that the current value depends on its previous values with some lag. It takes a parameter **p** which represents the maximum lag. To find it, we look at the partial autocorrelation plot and identify the lag after which most lags are not significant.
+
+In the example below, **p** would be 4.  
+<br/>  
+![Example of a partial autocorrelation plot](https://miro.medium.com/max/695/1*IWaUD1V9xWPkQ0F7Pn9MEA.png)  
+
+Then, we add the **moving average model MA(q)**. This takes a parameter **q** which represents the biggest lag after which other lags are not significant on the autocorrelation plot.
+
+Below, **q** would be 4.  
+<br/>  
+![Example of an autocorrelation plot](https://miro.medium.com/max/691/1*cbrBuVysbX1sB5-dVV-pzA.png)  
+
+After, we add the **order of integration I(d)**. The parameter **d** represents the number of differences required to make the series stationary.
+
+Finally, we add the final component: **seasonality S(P, D, Q, s)**, where: 
+- **s** is simply the season’s length.
+- Parameters **P** and **Q** are the same as **p** and **q**, but for the seasonal component. 
+- **D** is the order of seasonal integration representing the number of differences required to remove seasonality from the series.
+
+Combining all, we get the **SARIMA(p, d, q)(P, D, Q, s)** model.
+
+**The main takeaway is**: Before modeling with SARIMA, we must apply transformations to our time series to remove seasonality and any non-stationary behaviors.
