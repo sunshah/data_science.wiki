@@ -86,7 +86,7 @@ You can specify the row and column labels within the DataFrame parameters:
 - `df.count` - Counts non-NA cells for each column or row.
 - `df.mean()` - Returns the mean of the values for the requested axis.
 - `df.median()` - Returns the median of the values for the requested axis.
-- `df.var()` - Returns unbiased variance over requested axis
+- `df.var()` - Returns unbiased variance over requested axis.
 - `df.std()` - Returns sample standard deviation over requested axis.
 
 ### Handling missing data
@@ -228,8 +228,6 @@ We use the notation **[start:end]** to slice arrays, where start is *inclusive* 
             [2., 2., 5.1],
             [3., 3.2, 6.]])
 
-# seaborn
-
 # Matplotlib: Plotting in Python
 Data visualization and storytelling with your data are essential skills that every data scientist needs to communicate their findings. Matplotlib is a Python 2D plotting library which produces quality figures in a variety of hardcopy formats and interactive environments across platforms.
 
@@ -313,3 +311,89 @@ You can modify pretty much anything in a plot, including limits, colors, markers
     plt.xlabel("str")
     plt.ylabel("str")
     plt.title("str")  
+
+# Seaborn: Statistical Data Visualization
+The Python visualization library Seaborn is based on matplotlib and provides a high-level interface for drawing attractive statistical graphics. After you have turned the raw data into understanding, insights and knowledge, Seaborn can help you communicate these findings effectively to your audience.
+
+### Installation
+
+    import seaborn as sns
+    import matplotlib.pyplot as plt
+
+### Figure Aesthetics
+**Seaborn styles**  
+
+    sns.set()                                      # (Re)set the seaborn default
+
+    sns.set_style(" ")                             # Themes: (called prior to plot)
+    -> darkgrid, whitegrid, dark, white, ticks
+
+**Context functions**
+
+    sns.set_context(context="paper", font_scale=1.4, rc={"grid.linewidth": 0.6} )    # Adjust font- and label size  
+    -> paper, notebook (default), talk, poster
+    -> Arguments for rc parameter:
+    {
+     'axes.labelsize': 17.6,
+     'axes.titlesize': 19.0,
+     …
+    }  
+
+**Color Palette**
+
+    sns.set_palette("bright")                            # Set the matplotlib color cycle using a seaborn palette
+    # Default palettes:
+    -> deep, muted, pastel, bright, dark, colorblind
+
+    # If you want to quickly see what a palette looks like
+    # Save a palette to a variable:
+    palette = sns.color_palette("bright")
+    
+    # Use palplot and pass in the variable:
+    sns.palplot(palette)
+
+### Plotting with Seaborn
+**Scatter Plot**
+
+    sns.stripplot(x="x value column", y="y value column", data=df)     # Scatter plot with one categorical variable
+    plt.show()
+
+    sns.swarmplot(x="x value column", y="y value column", data=df)     # Categorical scatter plot with non-overlapping points
+    plt.show()
+
+**Bar Chart**
+
+    sns.barplot(x="x value column", y="y value column", hue="column to compare", data=df)
+    plt.show()
+
+**Count Plot**
+
+    sns.countplot(x="x value column", data=df, palette="bright")       # Show count of observations
+    plt.show()
+
+**Box Plot**
+
+    sns.boxplot(x='label', y='value', data=df)
+    plt.show()
+
+**Violin Plot**
+
+    sns.violinplot(x='label', y='value', data=df)
+    plt.show()
+
+### Further Customizations
+- `plt.title("str")` - Add plot title
+- `plt.ylabel("str")` - Adjust the label of the y-axis
+- `plt.xlabel("str")` - Adjust the label of the x-axis
+- `plt.ylim(0,100)` - Adjust the limits of the y-axis
+- `plt.xlim(0,10)` - Adjust the limits of the x-axis
+
+### Show or Save Plot
+- `plt.show()` - Show the plot
+- `plt.savefig("foo.png")` - Save the plot as a figure
+- `plt.savefig("foo.png", transparent=True)` - Save transparent figure
+
+### Close & Clear
+- `plt.cla()` - Clear an axis
+- `plt.clf()` - Clear an entire figure
+- `plt.close()` - Close a window
