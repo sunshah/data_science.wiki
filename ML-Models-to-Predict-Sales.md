@@ -1,0 +1,4 @@
+# Introduction
+Forecasting sales is a common and essential task for the management of any business. There are a number of reasons why sales forecasting is of great importance to every business regardless of its scale. Sales forecasting methods can help businesses identify benchmarks, predict demand and manage inventory proactively, and project financial budgets. 
+
+Machine learning can help us discover the factors that influence sales in a retail store and estimate the number of sales that it will have in the near future. In this wiki, we will investigate 5 different ML models used to predict sales.
