@@ -8,7 +8,7 @@ Machine learning can help us discover the factors that influence sales in a reta
 # Linear Regression
 Linear regression is a ML algorithm based on supervised learning. It performs a regression task. Regression models a target prediction value based on independent variables. It is mostly used for finding out the relationship between variables and forecasting.
 
-It performs the task to predict a dependent variable value (y) based on one or more giving independent variables (x). In other words, this regression technique estimates a linear relationship between x (input) and y (output).
+It performs the task to predict a dependent variable value (y) based on one or more given independent variables (x). In other words, this regression technique estimates a linear relationship between x (input) and y (output).
 
 The simplest form of a simple linear regression equation with one dependent and one independent variable is represented by:
 
