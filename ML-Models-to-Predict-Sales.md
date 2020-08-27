@@ -25,5 +25,13 @@ Add to this the factors that impact the dependent variable, anything that influe
 From there, you choose your regression model and run it after which you find any correlation between those variables.
 
 ## Pros and Cons
+Regression analysis is very helpful in the sense that it helps you determine the precise variables that impact sales at any given time. In other words, this is a very reliable form of forecasting.
+
+The downside is that while this is accurate form of forecasting, it is incredibly advanced. It is certainly not the easiest method to use. At the same time, regression analysis may not necessarily be the optimum solution for your business. To that end, it is important to know how each method works and when it works best in order to determine if and when it is most suitable.
 
 ## Should you use Regression Analysis for forecasting?
+Regression analysis is a highly data driven method which is why it takes skill and regular practice to do it well. Not only will you need to refine your ability to execute it, but you need to understand the results generated.
+
+However, if you are able to properly run your regressions, soon your business will be able to uncover valuable information about the company that can be used to drive growth in the future.
+
+Additionally, regression analysis does not have to function as a standalone tool. Your business might very well benefit from integrating more than one methods.
