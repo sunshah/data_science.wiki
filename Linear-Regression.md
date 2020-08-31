@@ -123,13 +123,6 @@ The slope at this point will be negative. In gradient descent, we subtract the s
 ![Gradient Descent Depiction](https://miro.medium.com/max/600/1*iNPHcCxIvcm7RwkRaMTx1g.jpeg)
 
 The above figure is a good depiction of gradient descent. Note how the steps are getting smaller and smaller as we are reaching the minimum. Similarly, the value of *Θ₀* will also be updated using gradient descent
-## How can we use Linear Regression for predicting sales?
-To use this method you would want to start with figuring out the reasons you are forecasting, essentially what is it you want to learn and why that would be valuable. From there you figure out the factor that is being affected which in this case is the dependent variable, your sales.
-
-Add to this the factors that impact the dependent variable, anything that influences sales. This could include variables like number of sales calls made, numbers of emails sent, number of trainings held, etc. Then, select the period of time you want to review and collect the data for the variables in question.
-
-From there, you choose your regression model and run it after which you find any correlation between those variables.
-
 ## Derivative of Cost Function
 We are using a derivative of the cost function in gradient descent. Let's look at what we get after differentiating it.
 
@@ -144,6 +137,13 @@ Similarly, for *Θ₁*,
 ![Linear Regression](https://miro.medium.com/max/551/1*p3gOraOrKuOE33fmjq47Kg.gif)
 
 In this visualization, you can see how the line is fitting to the dataset. Note that initially, the line is covering the distance very quickly. But as the cost is decreasing, the line becomes slower.
+
+## How can we use Linear Regression for predicting sales?
+To use this method you would want to start with figuring out the reasons you are forecasting, essentially what is it you want to learn and why that would be valuable. From there you figure out the factor that is being affected which in this case is the dependent variable, your sales.
+
+Add to this the factors that impact the dependent variable, anything that influences sales. This could include variables like number of sales calls made, numbers of emails sent, number of trainings held, etc. Then, select the period of time you want to review and collect the data for the variables in question.
+
+From there, you choose your regression model and run it after which you find any correlation between those variables.
 
 ## Pros and Cons
 Regression analysis is very helpful in the sense that it helps you determine the precise variables that impact sales at any given time. In other words, this is a very reliable form of forecasting.
