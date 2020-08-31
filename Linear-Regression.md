@@ -1,10 +1,7 @@
 # Introduction
 Forecasting sales is a common and essential task for the management of any business. There are a number of reasons why sales forecasting is of great importance to every business regardless of its scale. Sales forecasting methods can help businesses identify benchmarks, predict demand and manage inventory proactively, and project financial budgets. 
 
-Machine learning can help us discover the factors that influence sales in a retail store and estimate the number of sales that it will have in the near future. In this wiki, we will investigate 5 different ML models used to predict sales.
-
-1. [Linear Regression](#linear-regression)
-
+Machine learning can help us discover the factors that influence sales in a retail store and estimate the number of sales that it will have in the near future. In this wiki, we will investigate how we can use linear regression to predict sales.
 # Linear Regression
 Linear regression is a ML algorithm based on supervised learning. It performs a regression task. Regression models a target prediction value based on independent variables. It is mostly used for finding out the relationship between variables and forecasting.
 
@@ -132,6 +129,21 @@ To use this method you would want to start with figuring out the reasons you are
 Add to this the factors that impact the dependent variable, anything that influences sales. This could include variables like number of sales calls made, numbers of emails sent, number of trainings held, etc. Then, select the period of time you want to review and collect the data for the variables in question.
 
 From there, you choose your regression model and run it after which you find any correlation between those variables.
+
+## Derivative of Cost Function
+We are using a derivative of the cost function in gradient descent. Let's look at what we get after differentiating it.
+
+![Beta0](https://miro.medium.com/max/591/1*RQE3W8GM2lxlt3MS1WjMbw.png)
+
+Similarly, for *Θ₁*,
+
+![Beta1](https://miro.medium.com/max/591/1*-FyZrL28am05wyIOP4eTDg.png)
+
+## Linear Regression Visualization
+
+![Linear Regression](https://miro.medium.com/max/551/1*p3gOraOrKuOE33fmjq47Kg.gif)
+
+In this visualization, you can see how the line is fitting to the dataset. Note that initially, the line is covering the distance very quickly. But as the cost is decreasing, the line becomes slower.
 
 ## Pros and Cons
 Regression analysis is very helpful in the sense that it helps you determine the precise variables that impact sales at any given time. In other words, this is a very reliable form of forecasting.
